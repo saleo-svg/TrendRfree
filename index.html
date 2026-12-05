@@ -375,6 +375,47 @@
                 vertical-align: middle;
             }
 
+            /* 来源详细标注（平台图标/资源类型/热度/摘要/日期） */
+            .meta-tag {
+                display: inline-block;
+                font-size: 11px;
+                font-weight: 500;
+                padding: 2px 7px;
+                border-radius: 10px;
+                margin-left: 4px;
+                line-height: 1.4;
+                max-width: 220px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                vertical-align: middle;
+            }
+            .platform-icon {
+                background: #f3f4f6;
+                color: #374151;
+                border: 1px solid #e5e7eb;
+            }
+            .resource-tag {
+                background: #ede9fe;
+                color: #6d28d9;
+                border: 1px solid #ddd6fe;
+            }
+            .heat-tag {
+                background: #fef3c7;
+                color: #b45309;
+                border: 1px solid #fde68a;
+            }
+            .hover-tag {
+                background: #ecfdf5;
+                color: #047857;
+                border: 1px solid #a7f3d0;
+            }
+            .date-tag {
+                background: #f3f4f6;
+                color: #6b7280;
+                border: 1px solid #e5e7eb;
+            }
+
             .time-info {
                 color: #999;
                 font-size: 11px;
@@ -1383,15 +1424,15 @@
                     </div>
                     <div class="info-item">
                         <span class="info-label">生成时间</span>
-                        <span class="info-value">06-17 22:02</span>
+                        <span class="info-value">12-05 16:38</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">热榜命中</span>
-                        <span class="info-value">69 / 255</span>
+                        <span class="info-value">52 / 254</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">RSS 命中</span>
-                        <span class="info-value">4 / 62</span>
+                        <span class="info-value">2 / 20</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">热榜平台</span>
@@ -1399,15 +1440,15 @@
                     </div>
                     <div class="info-item">
                         <span class="info-label">RSS 源</span>
-                        <span class="info-value">2/2</span>
+                        <span class="info-value">1/2</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">新增热点</span>
-                        <span class="info-value">9 + 1</span>
+                        <span class="info-value">52 + 2</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">AI 分析</span>
-                        <span class="info-value">未启用</span>
+                        <span class="info-value">待配置</span>
                     </div>
                 </div>
             </div>
@@ -1416,751 +1457,506 @@
                 <div class="search-bar">
                     <input type="text" class="search-input" placeholder="搜索新闻标题..." oninput="handleSearch(this.value)">
                 </div>
-                <div class="new-section">
-                    <div class="new-section-title">本次新增热点 (共 9 条)</div>
-                    <div class="new-sources-grid">
-                    <div class="new-source-group">
-                        <div class="new-source-title">今日头条 · 1条</div>
-                        <div class="new-item">
-                            <div class="new-item-number">1</div>
-                            <div class="new-item-rank ">14</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://www.toutiao.com/trending/7652205334456025130/" target="_blank" class="news-link">多家A股公司提示风险</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="new-source-group">
-                        <div class="new-source-title">百度热搜 · 1条</div>
-                        <div class="new-item">
-                            <div class="new-item-number">1</div>
-                            <div class="new-item-rank ">23</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://www.baidu.com/s?wd=%E9%A9%AC%E5%AE%81%E9%A6%96%E6%AC%A1%E4%B8%BB%E5%93%A8%E4%B8%96%E7%95%8C%E6%9D%AF" target="_blank" class="news-link">马宁首次主哨世界杯</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="new-source-group">
-                        <div class="new-source-title">华尔街见闻 · 1条</div>
-                        <div class="new-item">
-                            <div class="new-item-number">1</div>
-                            <div class="new-item-rank ">9</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://wallstreetcn.com/articles/3774852" target="_blank" class="news-link">悬在市场上空的“三大利空”：沃什“鹰鸽不明”，AI“武器化监管”，美股史上最大股票发行潮</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="new-source-group">
-                        <div class="new-source-title">bilibili 热搜 · 2条</div>
-                        <div class="new-item">
-                            <div class="new-item-number">1</div>
-                            <div class="new-item-rank ">22</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://search.bilibili.com/all?keyword=%E9%A9%AC%E5%AE%81%E4%B8%96%E7%95%8C%E6%9D%AF%E9%A6%96%E5%9C%BA%E6%AF%94%E8%B5%9B%E7%A1%AE%E5%AE%9A" target="_blank" class="news-link">马宁世界杯首场比赛确定</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="new-item">
-                            <div class="new-item-number">2</div>
-                            <div class="new-item-rank ">30</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://search.bilibili.com/all?keyword=%E8%A7%A3%E8%AF%BB%E7%A8%B3%E5%AE%9A%E6%B8%AF%E8%82%A1%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7" target="_blank" class="news-link">解读稳定港股的重要性</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="new-source-group">
-                        <div class="new-source-title">凤凰网 · 2条</div>
-                        <div class="new-item">
-                            <div class="new-item-number">1</div>
-                            <div class="new-item-rank top">1</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://news.ifeng.com/c/8u2QwGABWwb" target="_blank" class="news-link">中国和缅甸发表联合声明</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="new-item">
-                            <div class="new-item-number">2</div>
-                            <div class="new-item-rank ">11</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://news.ifeng.com/c/8u2Dv7mxUaG" target="_blank" class="news-link">“特朗普这么干，又给中国打广告”</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="new-source-group">
-                        <div class="new-source-title">微博 · 1条</div>
-                        <div class="new-item">
-                            <div class="new-item-number">1</div>
-                            <div class="new-item-rank top">1</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://s.weibo.com/weibo?q=%E9%A9%AC%E5%AE%81%E4%B8%BB%E5%93%A8%E4%B8%96%E7%95%8C%E6%9D%AF&amp;t=31&amp;band_rank=1&amp;Refer=top" target="_blank" class="news-link">马宁主哨世界杯</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="new-source-group">
-                        <div class="new-source-title">抖音 · 1条</div>
-                        <div class="new-item">
-                            <div class="new-item-number">1</div>
-                            <div class="new-item-rank ">30</div>
-                            <div class="new-item-content">
-                                <div class="new-item-title"><a href="https://www.douyin.com/hot/2536017" target="_blank" class="news-link">世界杯开赛以来最大冷门</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-                <div class="section-divider rss-section">
+                <div class="rss-section">
                     <div class="rss-section-header">
                         <div class="rss-section-title">RSS 新增更新</div>
-                        <div class="rss-section-count">1 条</div>
+                        <div class="rss-section-count">2 条</div>
                     </div>
                     <div class="rss-feeds-grid">
                     <div class="feed-group">
                         <div class="feed-header">
                             <div class="feed-name">国产AI</div>
-                            <div class="feed-count">1 条</div>
+                            <div class="feed-count">2 条</div>
                         </div>
                         <div class="rss-item">
-                            <div class="rss-meta"><span class="rss-time">06-17 21:47</span><span class="rss-author">雅虎财经</span><span class="rss-author" style="color: #dc2626;">NEW</span>
+                            <div class="rss-meta"><span class="rss-time">12-05 16:04</span><span class="rss-author">Hacker News</span><span class="rss-author" style="color: #dc2626;">NEW</span>
                             </div>
-                            <div class="rss-title"><a href="https://finance.yahoo.com/technology/ai/articles/fortinet-ftnt-partners-nvidia-nvda-134708335.html" target="_blank" class="rss-link">Fortinet (FTNT) Partners with NVIDIA (NVDA) to Accelerate GPU-Powered AI Security</a>
+                            <div class="rss-title"><a href="https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/" target="_blank" class="rss-link">Claude refuse to share any info on Dario Amodei&#x27;s wife</a>
+                            </div>
+                        </div>
+                        <div class="rss-item">
+                            <div class="rss-meta"><span class="rss-time">12-05 03:56</span><span class="rss-author">Hacker News</span><span class="rss-author" style="color: #dc2626;">NEW</span>
+                            </div>
+                            <div class="rss-title"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" class="rss-link">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</a>
                             </div>
                         </div>
                     </div>
                     </div>
                 </div>
-                <div class="section-divider hotlist-section"><div class="tab-bar-wrapper"><div class="tab-bar"><button class="tab-btn" data-tab-index="all">全部<span class="tab-count">69</span></button><button class="tab-btn" data-tab-index="0">国产AI<span class="tab-count">69</span></button></div></div>
+                <div class="section-divider hotlist-section"><div class="tab-bar-wrapper"><div class="tab-bar"><button class="tab-btn" data-tab-index="all">全部<span class="tab-count">52</span></button><button class="tab-btn" data-tab-index="0">国产AI<span class="tab-count">52</span></button></div></div>
                 <div class="word-group" data-tab-index="0">
                     <div class="word-header">
                         <div class="word-info">
                             <div class="word-name">国产AI</div>
-                            <div class="word-count hot">69 条</div>
+                            <div class="word-count hot">52 条</div>
                         </div>
                         <div class="word-index"><span class="collapse-icon">▼</span>1/1</div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">1</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num top">1</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num top">1</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: cls-hot">📈 财联社</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 2553616">文章#2553616</span>
                             </div>
-                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E8%B1%86%E5%8C%85%E6%AF%8F%E5%A4%A9%E6%B6%88%E8%80%97%E6%95%B0%E5%8D%83%E4%B8%87+%E6%94%B6%E5%85%A5%E4%B8%8D%E8%B6%B3%E7%99%BE%E4%B8%87" target="_blank" class="news-link">豆包每天消耗数千万 收入不足百万</a>
+                            <div class="news-title"><a href="https://www.cls.cn/detail/2553616" target="_blank" class="news-link">美国11月非农爆冷减少6000人 美联储明年加息节奏添变数</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">2</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num top">1</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num top">1</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: ifeng">📰 凤凰</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 8ybOXOg39Tg">文章#8ybOXOg39Tg</span><span class="meta-tag date-tag">⏰ 2026-12-04 13:49:00</span>
                             </div>
-                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_33396883" target="_blank" class="news-link">影像志｜今天属于梅西！20年前首秀破门，20年后戴帽封王</a>
+                            <div class="news-title"><a href="https://news.ifeng.com/c/8ybOXOg39Tg" target="_blank" class="news-link">特朗普称“有权撤回支持”，黄仁勋再次离职概率飙升</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">3</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num top">1</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num top">1</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7713203310610219571">热榜条目#7713203310610219571</span>
                             </div>
-                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3774774" target="_blank" class="news-link">市场静待沃什&quot;首秀&quot;，美股指涨跌互现，道指再新高，科技股承压，美油跌近6%</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7713203310610219571/" target="_blank" class="news-link">专家：歼-35性能大大超过美国F-35</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">4</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num top">1-2</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num top">1</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: wallstreetcn-hot">📈 华尔街见闻</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 3787396">文章#3787396</span>
                             </div>
-                            <div class="news-title"><a href="https://www.zhihu.com/question/2050226064647877593" target="_blank" class="news-link">阿根廷 3-0 完胜阿尔及利亚，梅西上演帽子戏法，成世界杯历史射手王，如何评价本场比赛？</a>
+                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3787396" target="_blank" class="news-link">英伟达推迟提交季报，发现财务内控“存在重大缺陷”，股价重挫“几乎抹去黄仁勋复职涨幅”</a>
                             </div>
                         </div>
                     </div>
                     <div class="news-item new">
                         <div class="news-number">5</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num top">1</span><span class="time-info">22:02</span>
+                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num top">2</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: cls-hot">📈 财联社</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 2553320">文章#2553320</span>
                             </div>
-                            <div class="news-title"><a href="https://news.ifeng.com/c/8u2QwGABWwb" target="_blank" class="news-link">中国和缅甸发表联合声明</a>
+                            <div class="news-title"><a href="https://www.cls.cn/detail/2553320" target="_blank" class="news-link">美股下周迈入23小时交易时代 亚洲投资者将迎来哪些变化？</a>
                             </div>
                         </div>
                     </div>
                     <div class="news-item new">
                         <div class="news-number">6</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num top">1</span><span class="time-info">22:02</span>
+                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num top">2</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: ifeng">📰 凤凰</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 8ybgS3vaNXI">文章#8ybgS3vaNXI</span>
                             </div>
-                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%E9%A9%AC%E5%AE%81%E4%B8%BB%E5%93%A8%E4%B8%96%E7%95%8C%E6%9D%AF&amp;t=31&amp;band_rank=1&amp;Refer=top" target="_blank" class="news-link">马宁主哨世界杯</a>
+                            <div class="news-title"><a href="https://news.ifeng.com/c/8ybgS3vaNXI" target="_blank" class="news-link">黄仁勋谈特朗普：只要他来电，我随时听候差遣</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">7</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num top">2-3</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num top">2</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: wallstreetcn-hot">📈 华尔街见闻</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 3787395">文章#3787395</span>
                             </div>
-                            <div class="news-title"><a href="https://www.zhihu.com/question/2050336798279034583" target="_blank" class="news-link">必胜客被卖了，百胜中国 12 亿美元收购中国大陆品牌所有权，卖身原因有哪些？如何看待其中国市场前景？</a>
+                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3787395" target="_blank" class="news-link">美国11月非农远逊预期！就业人数下降0.6万人，前两月合计下修7.8万人，美债收益率走低</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">8</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num top">2-4</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num top">3</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: cls-hot">📈 财联社</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 2553727">文章#2553727</span>
                             </div>
-                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%23%E8%B1%86%E5%8C%85%E6%AF%8F%E5%A4%A9%E6%94%B6%E5%85%A5%E4%B8%8D%E8%B6%B3%E7%99%BE%E4%B8%87%23&amp;t=31&amp;band_rank=4&amp;Refer=top" target="_blank" class="news-link">豆包每天收入不足百万</a>
+                            <div class="news-title"><a href="https://www.cls.cn/detail/2553727" target="_blank" class="news-link">【早报】美股三大指数集体收跌，金银大涨；英伟达确认推迟提交季度10-Q文件</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">9</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num top">3</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num top">3</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: zhihu">💡 知乎</span><span class="meta-tag resource-tag" title="资源类型: 问题 | ID: 2112199853606434033">问题#2112199853606434033</span><span class="meta-tag heat-tag">🔥 337 万热度</span><span class="meta-tag hover-tag" title="CCTV 国际时讯消息，美国总统特朗普当地时间 12 月 3 日签署一项法案，旨在加快能源和基础设施项目的联邦审批流程，并确保新建的人工智能数据中心不会增加消费者的电费账单。这一法案此前已在国会参众两院获得通过。 在签署这项法案前，特朗普在白宫发表讲话，对比中美基建速度称：「中国在过去 4 年里建成了 11 座核电站，而美国在 40 年里才建成了一座。在美国，一座工厂获准建设需要 7 年，一条新的输电线路获批需要 17 年，一条公路需要 26 年…有些人把他们整个职业生涯都花在了申请审批上，活不到亲眼看着它建成的那天。」 ">📝 CCTV 国际时讯消息，美国总统特朗普当地时间 12 月 3 日签署一项法案，旨在加快能源和基础设施项目的联邦审批...</span>
                             </div>
-                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_33396478" target="_blank" class="news-link">200战！帽子戏法！追平克洛泽！梅西第六届世界杯完美首秀</a>
+                            <div class="news-title"><a href="https://www.zhihu.com/question/2112199853606434033" target="_blank" class="news-link">如何看待特朗普称「中国在过去 4 年里建成了 11 座核电站，而美国在 40 年里才建成了一座」？</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">10</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num top">3</span><span class="time-info">21:29~22:02</span><span class="count-info">2次</span>
+                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num high">4</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: cls-hot">📈 财联社</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 2553719">文章#2553719</span>
                             </div>
-                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%BC%80%E5%A7%8B%E6%B2%BB%E7%90%86%E6%B2%99%E6%BC%A0%E4%BA%86" target="_blank" class="news-link">中国机器人开始治理沙漠了</a>
+                            <div class="news-title"><a href="https://www.cls.cn/detail/2553719" target="_blank" class="news-link">美股收盘：AI交易再遭重击 英伟达领衔芯片股大跌 三大指数集体收低</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">11</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num high">4</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num high">4</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: ifeng">📰 凤凰</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 8ybIpmQNNZl">文章#8ybIpmQNNZl</span>
                             </div>
-                            <div class="news-title"><a href="https://news.ifeng.com/c/8u1zHWun1pQ" target="_blank" class="news-link">“马克龙想借中国，来跟特朗普讨价还价”</a>
+                            <div class="news-title"><a href="https://news.ifeng.com/c/8ybIpmQNNZl" target="_blank" class="news-link">台积电再向美国追加1000亿美元！苹果、AMD高管现场“争产能”</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">12</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num high">4-5</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num high">4</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: wallstreetcn-hot">📈 华尔街见闻</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 3787400">文章#3787400</span>
                             </div>
-                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3774815" target="_blank" class="news-link">特朗普称霍尔木兹海峡周五全面重开、或近期恢复俄油制裁，伊朗称协议要求以从黎撤军</a>
+                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3787400" target="_blank" class="news-link">非农负增长未改下周加息预判、市场不再预期50基点加息！“新美联储通讯社”：就业令人困惑，通胀仍是焦点</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">13</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num high">4-5</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num high">5</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: bilibili-hot-search">📺 B站</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: MiniMax同时训练双模型">搜索:MiniMax同时训练双模型</span>
                             </div>
-                            <div class="news-title"><a href="https://www.zhihu.com/question/2050540701503283400" target="_blank" class="news-link">梅西世界杯首秀疑似亮鞋钉踩踏对手小腿，裁判未出牌 VAR 未介入引争议，这个动作应该被判罚吗？</a>
+                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=MiniMax%E5%90%8C%E6%97%B6%E8%AE%AD%E7%BB%83%E5%8F%8C%E6%A8%A1%E5%9E%8B" target="_blank" class="news-link">MiniMax同时训练双模型</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">14</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num top">2-7</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num high">5</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7715117578380869674">热榜条目#7715117578380869674</span>
                             </div>
-                            <div class="news-title"><a href="https://www.toutiao.com/trending/7652294991342997033/" target="_blank" class="news-link">特朗普为何急着重启对俄石油制裁</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7715117578380869674/" target="_blank" class="news-link">国乒战胜德国队晋级混团世界杯决赛</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">15</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num top">2-29</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num high">5</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: wallstreetcn-hot">📈 华尔街见闻</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 3787343">文章#3787343</span>
                             </div>
-                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E5%A4%8D%E7%9B%98%E6%B3%95%E5%9B%BD%E9%98%BF%E6%A0%B9%E5%BB%B7%E6%8C%AA%E5%A8%81" target="_blank" class="news-link">UP主复盘法国阿根廷挪威</a>
+                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3787343" target="_blank" class="news-link">AI交易再受冲击，芯片股杀跌拖垮纳指，英伟达重挫8%，黄金走V，比特币跌破5万关口</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">16</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">贴吧</span><span class="rank-num high">5-6</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num ">6</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: cls-hot">📈 财联社</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 2553574">文章#2553574</span>
                             </div>
-                            <div class="news-title"><a href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%A2%85%E8%A5%BF%E5%B8%BD%E5%AD%90%E6%88%8F%E6%B3%95%2C%E7%99%BB%E9%A1%B6%E5%8E%86%E5%8F%B2%E5%B0%84%E6%89%8B%E6%A6%9C&amp;topic_id=28355225" target="_blank" class="news-link">梅西帽子戏法,登顶历史射手榜</a>
+                            <div class="news-title"><a href="https://www.cls.cn/detail/2553574" target="_blank" class="news-link">非农爆冷缓解加息担忧 纳指期货仍跌超1% | 今夜看点</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">17</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num top">3-14</span><span class="trend-up">📈</span><span class="time-info">21:29~22:02</span><span class="count-info">2次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">6</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7715430275567845417">热榜条目#7715430275567845417</span>
                             </div>
-                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%23%E5%BC%80%E5%B1%80%E4%B9%8B%E5%B9%B4%E7%9C%8B%E4%B8%AD%E5%9B%BD%E5%A5%8B%E8%BF%9B%E9%99%95%E8%A5%BF%E8%B0%B1%E6%96%B0%E7%AF%87%23&amp;t=31&amp;band_rank=3&amp;Refer=top" target="_blank" class="news-link">开局之年看中国奋进陕西谱新篇</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7715430275567845417/" target="_blank" class="news-link">马斯克承认HW3硬件有缺陷</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">18</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num high">4-22</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num ">7</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: baidu">🔍 百度</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: “机器虎”亮相中国航展">搜索:“机器虎”亮相中国航展</span><span class="meta-tag hover-tag" title="身扛火箭筒的“机器虎”亮相航展！总台记者同框实测，一同感受这头“猛兽”的真实体型。">📝 身扛火箭筒的“机器虎”亮相航展！总台记者同框实测，一同感受这头“猛兽”的真实体型。</span>
                             </div>
-                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E6%A2%85%E8%A5%BF%EF%BC%9A7%E6%88%98%E4%B8%96%E7%95%8C%E6%9D%AF%E7%BB%9D%E5%AF%B9%E4%B8%8D%E5%8F%AF%E8%83%BD%E5%8F%91%E7%94%9F" target="_blank" class="news-link">梅西：7战世界杯绝对不可能发生</a>
+                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E2%80%9C%E6%9C%BA%E5%99%A8%E8%99%8E%E2%80%9D%E4%BA%AE%E7%9B%B8%E4%B8%AD%E5%9B%BD%E8%88%AA%E5%B1%95" target="_blank" class="news-link">“机器虎”亮相中国航展</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">19</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num ">7</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num ">7</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: cls-hot">📈 财联社</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 2553735">文章#2553735</span>
                             </div>
-                            <div class="news-title"><a href="https://news.ifeng.com/c/8u1h2zVfjEK" target="_blank" class="news-link">特朗普罕见批评以色列：不能每次为找一个人，炸掉整栋楼</a>
+                            <div class="news-title"><a href="https://www.cls.cn/detail/2553735" target="_blank" class="news-link">市值一夜蒸发逾1.8万亿 英伟达官宣：推迟提交季度10-Q文件</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">20</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num ">7-8</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">7</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7715772086483947062">热榜条目#7715772086483947062</span>
                             </div>
-                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_33395286" target="_blank" class="news-link">头条世界杯｜超越吉鲁、超越梅西，姆巴佩这夜把纪录破了个遍</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7715772086483947062/" target="_blank" class="news-link">大众为何在中国市场突然失灵</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">21</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num ">7-8</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num ">8</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: cls-hot">📈 财联社</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 2553793">文章#2553793</span>
                             </div>
-                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3774855" target="_blank" class="news-link">当Fable 5全球下架，GLM 5.2逼近Opus 4.8“意义重大”</a>
+                            <div class="news-title"><a href="https://www.cls.cn/detail/2553793" target="_blank" class="news-link">黄金重返3800美元！爆冷非农改写加息剧本 华尔街看空情绪尽散</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">22</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num ">8</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num ">8</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: wallstreetcn-hot">📈 华尔街见闻</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 3787417">文章#3787417</span>
                             </div>
-                            <div class="news-title"><a href="https://news.ifeng.com/c/8u1wV2q6hDQ" target="_blank" class="news-link">特朗普又炮轰内塔尼亚胡：没我，就没以色列</a>
+                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3787417" target="_blank" class="news-link">加速暴跌！比特币跌破4.5万美元，重创“币圈老钱”与“股市新钱”</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">23</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">6-11</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num ">8</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: weibo">📱 微博</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: #央视鸿蒙盛典Mate90全程竖屏直播#">搜索:#央视鸿蒙盛典Mate90全程…</span>
                             </div>
-                            <div class="news-title"><a href="https://www.zhihu.com/question/2050539903792804260" target="_blank" class="news-link">克洛泽是怎么当上世界杯射手王的，梅西为什么踢了这么多年才追上他？</a>
+                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%23%E5%A4%AE%E8%A7%86%E9%B8%BF%E8%92%99%E7%9B%9B%E5%85%B8Mate90%E5%85%A8%E7%A8%8B%E7%AB%96%E5%B1%8F%E7%9B%B4%E6%92%AD%23&amp;t=31&amp;band_rank=8&amp;Refer=top" target="_blank" class="news-link">央视鸿蒙盛典Mate90全程竖屏直播</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">24</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">7-27</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num ">9</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: ifeng">📰 凤凰</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 8ybvHmcvDFl">文章#8ybvHmcvDFl</span>
                             </div>
-                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=38%E5%B2%81%E7%9A%84%E6%A2%85%E8%A5%BF%E8%81%8C%E4%B8%9A%E7%94%9F%E6%B6%AF%E5%9B%9E%E9%A1%BE" target="_blank" class="news-link">38岁的梅西职业生涯回顾</a>
+                            <div class="news-title"><a href="https://news.ifeng.com/c/8ybvHmcvDFl" target="_blank" class="news-link">马斯克：我不知道中国以外，还有谁能实现机器人量产</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">25</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">8-11</span><span class="trend-up">📈</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num ">9</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: wallstreetcn-hot">📈 华尔街见闻</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 3787435">文章#3787435</span>
                             </div>
-                            <div class="news-title"><a href="https://www.zhihu.com/question/2050535259288986485" target="_blank" class="news-link">梅西上演帽子戏法，个人世界杯进球达到 16 个并列历史射手榜首位，怎样评价他的表现？梅西的上限在哪里？</a>
+                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3787435" target="_blank" class="news-link">伯恩斯坦：DeepSeek+华为联手，击穿了英伟达CUDA的在中国的护城河！</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">26</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num ">9</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num ">10</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: cls-hot">📈 财联社</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 2553335">文章#2553335</span>
                             </div>
-                            <div class="news-title"><a href="https://news.ifeng.com/c/8u1cljemlUW" target="_blank" class="news-link">高市早苗在G7峰会“转椅子”，日本网民：真丢人</a>
+                            <div class="news-title"><a href="https://www.cls.cn/detail/2553335" target="_blank" class="news-link">英伟达、谷歌轮番祭出生物模型：AI制药浪潮正盛 湿实验仍是硬门槛</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">27</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num ">8-12</span><span class="trend-up">📈</span><span class="time-info">21:29~22:02</span><span class="count-info">2次</span>
+                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num ">10</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: ifeng">📰 凤凰</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 8ybbHr4XvsA">文章#8ybbHr4XvsA</span>
                             </div>
-                            <div class="news-title"><a href="https://www.cls.cn/detail/2402766" target="_blank" class="news-link">沃什“美联储首秀”来袭 SpaceX延续涨势 英特尔带动芯片股反弹 | 今夜看点</a>
+                            <div class="news-title"><a href="https://news.ifeng.com/c/8ybbHr4XvsA" target="_blank" class="news-link">这个反华鹰派被判刑，特朗普发声</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">28</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num ">9-11</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num ">10</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: thepaper">📰 澎湃</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 34629889">文章#34629889</span>
                             </div>
-                            <div class="news-title"><a href="https://www.cls.cn/detail/2402436" target="_blank" class="news-link">【每日收评】科创50低开高走涨超4.5%，AI硬件反复活跃，半导体产业链再迎爆发</a>
+                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_34629889" target="_blank" class="news-link">环球时报社评：美国议员洋相百出，并不只是笑料</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">29</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num ">9-10</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">10</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7714855199348719666">热榜条目#7714855199348719666</span>
                             </div>
-                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3774851" target="_blank" class="news-link">GLM-5.2 正式发布：开源之王来了，摸到了Opus-4.8</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7714855199348719666/" target="_blank" class="news-link">顶尖华人AI人才为何集体离开美国</a>
                             </div>
                         </div>
                     </div>
                     <div class="news-item new">
                         <div class="news-number">30</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">华尔街见闻</span><span class="rank-num ">9</span><span class="time-info">22:02</span>
+                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">11</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: zhihu">💡 知乎</span><span class="meta-tag resource-tag" title="资源类型: 问题 | ID: 2112449829460824701">问题#2112449829460824701</span><span class="meta-tag heat-tag">🔥 179 万热度</span><span class="meta-tag hover-tag" title="2026 年 12 月 4 日，Anthropic 联合创始人兼首席科学家 Jared Kaplan 公开了 Claude 系列模型的预训练损失曲线，并与 OpenAI 此前公布的数据进行了对比。 值得注意的是，两家的 Loss 纵坐标、下降趋势和模型综合能力之间的关系存在明显差异。Anthropic 还指出，强化学习可以在预训练 Loss 几乎不变的情况下显著提升模型能力。 如果将两家的 Loss 曲线进行归一化和统一尺度分析，能够发现哪些技术路线上的差异？预训练 Scaling Law 是否仍在加速？未来大模型的能力提升，究竟更依赖预训练还是强化学习？ 原文：">📝 2026 年 12 月 4 日，Anthropic 联合创始人兼首席科学家 Jared Kaplan 公开了 Cl...</span>
                             </div>
-                            <div class="news-title"><a href="https://wallstreetcn.com/articles/3774852" target="_blank" class="news-link">悬在市场上空的“三大利空”：沃什“鹰鸽不明”，AI“武器化监管”，美股史上最大股票发行潮</a>
+                            <div class="news-title"><a href="https://www.zhihu.com/question/2112449829460824701" target="_blank" class="news-link">如何看待 Anthropic 公开预训练 Loss 曲线，回应 OpenAI 的 AI 限速提案？</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">31</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num ">10</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num ">12</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: baidu">🔍 百度</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: 小区禁止外卖上楼 机器人送1次0.99元">搜索:小区禁止外卖上楼 机器人送1次…</span><span class="meta-tag hover-tag" title="近日，四川日报报道称成都一小区禁止外卖员上楼，住户需扫码支付0.99元使用机器人代送。居民彭先生投诉此举不仅增加费用，高峰期还得多等十几分钟。物业回应称出于安全考虑，住户也可下楼自取。">📝 近日，四川日报报道称成都一小区禁止外卖员上楼，住户需扫码支付0.99元使用机器人代送。居民彭先生投诉此举不仅增加费...</span>
                             </div>
-                            <div class="news-title"><a href="https://www.cls.cn/detail/2402283" target="_blank" class="news-link">央行行长潘功胜在陆家嘴论坛提出完善短端利率调控机制 释放什么信号？背后有何深意？</a>
+                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E5%B0%8F%E5%8C%BA%E7%A6%81%E6%AD%A2%E5%A4%96%E5%8D%96%E4%B8%8A%E6%A5%BC+%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%80%811%E6%AC%A10.99%E5%85%83" target="_blank" class="news-link">小区禁止外卖上楼 机器人送1次0.99元</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">32</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num ">10</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">12</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: bilibili-hot-search">📺 B站</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: Qwen4首款开源模型编程能力">搜索:Qwen4首款开源模型编程能力</span>
                             </div>
-                            <div class="news-title"><a href="https://v.ifeng.com/c/8u1lYy22fhi" target="_blank" class="news-link">现场：马克龙夫人险摔倒，不抓身旁老公，反而抓住特朗普</a>
+                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=Qwen4%E9%A6%96%E6%AC%BE%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%E7%BC%96%E7%A8%8B%E8%83%BD%E5%8A%9B" target="_blank" class="news-link">Qwen4首款开源模型编程能力有多强</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">33</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">贴吧</span><span class="rank-num ">10-11</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">12</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: zhihu">💡 知乎</span><span class="meta-tag resource-tag" title="资源类型: 问题 | ID: 2112495874643342726">问题#2112495874643342726</span><span class="meta-tag heat-tag">🔥 178 万热度</span><span class="meta-tag hover-tag" title="近期，OpenAI 在其数学开源仓库中更新了一项重磅进展，指向了拓扑学中的著名开放问题——四维光滑庞加莱猜想的否定（the negation of the smooth Poincaré conjecture in dimension four）。">📝 近期，OpenAI 在其数学开源仓库中更新了一项重磅进展，指向了拓扑学中的著名开放问题——四维光滑庞加莱猜想的否定...</span>
                             </div>
-                            <div class="news-title"><a href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E5%8D%AB%E5%86%95%E5%86%A0%E5%86%9B%E5%BC%80%E9%97%A8%E7%BA%A2%2C%E6%A2%85%E8%A5%BF%E4%B8%80%E5%9C%BA%E4%B8%89%E8%BF%9B%E7%90%83&amp;topic_id=28355224" target="_blank" class="news-link">卫冕冠军开门红,梅西一场三进球</a>
+                            <div class="news-title"><a href="https://www.zhihu.com/question/2112495874643342726" target="_blank" class="news-link">如何评价 OpenAI 公开最新成果，宣称否定四维光滑庞加莱猜想？</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">34</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">10</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">13</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: zhihu">💡 知乎</span><span class="meta-tag resource-tag" title="资源类型: 问题 | ID: 2111929392238806207">问题#2111929392238806207</span><span class="meta-tag heat-tag">🔥 176 万热度</span><span class="meta-tag hover-tag" title="IT 之家 12 月 3 日消息，当地时间 12 月 3 日，谷歌更新了 FAQ 页面，其中 Google Antigravity 支持地区中新增了 Hong Kong（香港）和 Macau（澳门）两个地区。当然，中国台湾地区此前已提供支持。 据香港科技媒体《流动日报》今日报道，Antigravity 已能够在香港地区直连，用户不必更改账号地区即可访问 Antigravity（AGY）平台。香港《经济日报》及其他科技媒体也报道了此次地区开放消息。 模型支持方面，Gemini 4 Hydrogen 面向免费版及 Google AI Plus 等套餐开放；Gemini 4 Carbon 和 Gemini 4 Neon 则需要 Google AI Pro 付费套餐或更高等级订阅。所以说，虽然香港、澳门用户现已进入平台支持地区名单，但并非所有套餐都能调用 Gemini 4 全部模型。 价格方面，Google AI Plus 港区月费为 38 港币（IT 之家注：现汇率约合 32.4 元人民币），可使用 Gemini 4 Hydrogen，但额度有限；月费 158 港币（现汇率约合 134.6 元人民币）的 Google AI Pro 则提供更高额度，并支持使用 Gemini 4 Carbon 和 Gemini 4 Neon；最高级的 Ultra 套餐则达到了 799 港币（现汇率约合 680.6 元人民币）每月。 第三方模型方面，Anthropic 旗下 Claude Opus 和 Claude Sonnet 在香港仍存在地区使用限制。不过，谷歌当前模型文档已将 Claude 系列列入部分付费套餐的支持名单，具体能否在香港账号中调用，还需要以实际账号显示的模型权限为准。谷歌 Antigravity 向香港澳门开放 Gemini 4 权限分档">📝 IT 之家 12 月 3 日消息，当地时间 12 月 3 日，谷歌更新了 FAQ 页面，其中 Google Ant...</span>
                             </div>
-                            <div class="news-title"><a href="https://www.zhihu.com/question/1996553289312003305" target="_blank" class="news-link">芭蕾舞压脚背和中国的裹脚比哪个更残忍？</a>
+                            <div class="news-title"><a href="https://www.zhihu.com/question/2111929392238806207" target="_blank" class="news-link">如何看待谷歌 Antigravity（Gemini 开发平台）开始支持中国香港、中国澳门地区？</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">35</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">11</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">14</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7715306043772912138">热榜条目#7715306043772912138</span>
                             </div>
-                            <div class="news-title"><a href="https://www.douyin.com/hot/2538358" target="_blank" class="news-link">C罗迎本届世界杯首战</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7715306043772912138/" target="_blank" class="news-link">鸿蒙盛典竖屏直播设备是22台手机</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">36</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">12-13</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">14</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: zhihu">💡 知乎</span><span class="meta-tag resource-tag" title="资源类型: 问题 | ID: 2111996496702879363">问题#2111996496702879363</span><span class="meta-tag heat-tag">🔥 172 万热度</span><span class="meta-tag hover-tag" title="IT 之家 12 月 3 日消息，MiniMax 今日正式发布其新一代原生多模态大模型 M4，并首发上线 MiniMax Code。MiniMax 承诺将在完成内部及第三方安全评测后继续开放模型权重。 该模型总参数达 2.74 万亿，单 Token 激活 660 亿参数，支持百万 Token 上下文，是其迄今训练过的最智能模型。 据介绍，M4 现已经过大规模强化学习，M4 在长程编码任务上的表现得到提升，同时在专业知识、芯片设计、金融商业、 3D 建模与视频制作以及电脑操作等任务上展现出国内模型与开源模型的前沿水平。 据官方介绍，M4 能够在大型代码库中连续数小时稳定推进复杂的工程任务。基于其编码能力底座，M4 展现了被称为「Coding to Everything」的拓展能力。 这意味代码不再局限于编写传统软件逻辑，还可用于直接构建视觉、交互与三维作品，例如将设计稿高保真还原为交互网页，或用代码直接生成动态影像。 IT 之家从官方获悉，M4 能够从零开始构建兼顾场景、画面与复杂玩法的 3D 游戏，也可依据图纸生成可编辑、可拆装的三维模型。 在性能与功能层面，MiniMax Code 对 M4 进行了原生适配与深度调优，提升了 Token 效率。同时，平台集成了海量插件、轻应用及电脑控制等生态能力。 MiniMax 表示，为解决算力受限及 HBM 容量约束，M4 采用了全新的稀疏注意力机制 MSA2 与 MFlashKV 设计。 相较于上一版本，M4 单 Token 所需的 KV 容量下降 4 倍。配合 MFlashKV 将 KV 缓存放置于 SSD 中，M4 的 Prefilling 和 Decoding 吞吐分别提升 4.48 倍和 8 倍，并成功适配华为 950DT 及平头哥真武 M890 等国产芯片。 minimax 旗舰模型 m4 发布：长程编码性能明显提升，适配华为 950dt 及平头哥真武 m890 等国产芯片">📝 IT 之家 12 月 3 日消息，MiniMax 今日正式发布其新一代原生多模态大模型 M4，并首发上线 Mini...</span>
                             </div>
-                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=%E6%A2%85%E8%A5%BF%E5%B8%BD%E5%AD%90%E6%88%8F%E6%B3%95" target="_blank" class="news-link">梅西帽子戏法</a>
+                            <div class="news-title"><a href="https://www.zhihu.com/question/2111996496702879363" target="_blank" class="news-link">MiniMax 发布旗舰大模型 M4 适配华为 950DT 等国产芯片，有哪些实际落地优势？</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">37</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">12</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">15</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7715803363119792147">热榜条目#7715803363119792147</span>
                             </div>
-                            <div class="news-title"><a href="https://www.zhihu.com/question/2050261467174101567" target="_blank" class="news-link">DeepSeek 完成 500 亿融资，估值超 3300 亿，如何解读背后的估值逻辑？将对 AI 领域产生哪些影响？</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7715803363119792147/" target="_blank" class="news-link">马斯克为在美遇袭身亡华人厨师发声</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">38</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">13-26</span><span class="trend-up">📈</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">17</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: douyin">🎬 抖音</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 2783079">热榜条目#2783079</span>
                             </div>
-                            <div class="news-title"><a href="https://www.douyin.com/hot/2537414" target="_blank" class="news-link">姆巴佩成为法国队史射手王</a>
+                            <div class="news-title"><a href="https://www.douyin.com/hot/2783079" target="_blank" class="news-link">中国海警正告菲方停止挑衅滋事</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">39</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">贴吧</span><span class="rank-num ">13-14</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">17</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7715787511389667867">热榜条目#7715787511389667867</span>
                             </div>
-                            <div class="news-title"><a href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E9%BB%91%E5%AD%90%E8%AF%B4%E8%AF%9D%21%E5%A7%86%E5%B7%B4%E4%BD%A914%E7%90%83%E8%B6%85%E6%A2%85%E8%A5%BF&amp;topic_id=28355217" target="_blank" class="news-link">黑子说话!姆巴佩14球超梅西</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7715787511389667867/" target="_blank" class="news-link">贝儿鸿蒙星光盛典拉小提琴</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">40</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">14-16</span><span class="trend-up">📈</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">17</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: zhihu">💡 知乎</span><span class="meta-tag resource-tag" title="资源类型: 问题 | ID: 2112624263484150135">问题#2112624263484150135</span><span class="meta-tag heat-tag">🔥 141 万热度</span><span class="meta-tag hover-tag" title="雷速体育 12 月 5 日讯 国际乒联混合团体世界杯半决赛，中国队 8-1 击败德国队，保持十场全胜的战绩，顺利晋级决赛。 第一阶段小组赛中，中国队九场全胜，排名第一晋级半决赛。德国队在另一小组中只输给了日本队，排名第二出线。 首盘混双，林诗栋 / 蒯曼直落三局获胜。第二盘王楚钦帮助中国队再得 2 分。第三盘孙颖莎横扫温特，帮助中国队锁定胜局。 明天的决赛中国队将和日本队争冠，本届比赛两队目前都保持不败。乒乓球混团世界杯：中国 8-1 德国，十战全胜将与日本争冠">📝 雷速体育 12 月 5 日讯 国际乒联混合团体世界杯半决赛，中国队 8-1 击败德国队，保持十场全胜的战绩，顺利晋...</span>
                             </div>
-                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=%E6%B3%95%E5%9B%BD3-1%E5%A1%9E%E5%86%85%E5%8A%A0%E5%B0%94" target="_blank" class="news-link">法国3-1塞内加尔</a>
+                            <div class="news-title"><a href="https://www.zhihu.com/question/2112624263484150135" target="_blank" class="news-link">2026 年混团世界杯，中国队 8-1 德国队晋级决赛，如何评价运动员们的表现？</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">41</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">14-23</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">18</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: douyin">🎬 抖音</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 2782467">热榜条目#2782467</span>
                             </div>
-                            <div class="news-title"><a href="https://www.douyin.com/hot/2537873" target="_blank" class="news-link">梅西：我经历了一段艰难的日子</a>
+                            <div class="news-title"><a href="https://www.douyin.com/hot/2782467" target="_blank" class="news-link">混团半决赛中国8:1德国</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">42</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num ">14-16</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num ">19</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: thepaper">📰 澎湃</span><span class="meta-tag resource-tag" title="资源类型: 文章 | ID: 34630647">文章#34630647</span>
                             </div>
-                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_33397131" target="_blank" class="news-link">阿联酋总统太小声？特朗普当面调侃：像他那么有钱，确实不用大声</a>
+                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_34630647" target="_blank" class="news-link">中国航展｜组图：现场直击万吨大驱183舰靠泊珠海港口</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">43</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num ">15</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num ">19</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: weibo">📱 微博</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: #字节Seed将用国产卡训练更大模型#">搜索:#字节Seed将用国产卡训练更…</span>
                             </div>
-                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E5%93%81%E7%89%8C%E5%93%84%E6%8A%A2%E7%90%83%E6%98%9F+%E6%A2%85%E8%A5%BFC%E7%BD%97%E5%BF%AB%E4%B8%8D%E5%A4%9F%E7%94%A8%E4%BA%86" target="_blank" class="news-link">品牌哄抢球星 梅西C罗快不够用了</a>
+                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%23%E5%AD%97%E8%8A%82Seed%E5%B0%86%E7%94%A8%E5%9B%BD%E4%BA%A7%E5%8D%A1%E8%AE%AD%E7%BB%83%E6%9B%B4%E5%A4%A7%E6%A8%A1%E5%9E%8B%23&amp;t=31&amp;band_rank=19&amp;Refer=top" target="_blank" class="news-link">字节Seed将用国产卡训练更大模型</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">44</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">15-17</span><span class="trend-up">📈</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">19</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: zhihu">💡 知乎</span><span class="meta-tag resource-tag" title="资源类型: 问题 | ID: 2112284865341277236">问题#2112284865341277236</span><span class="meta-tag heat-tag">🔥 117 万热度</span><span class="meta-tag hover-tag" title="12 月 5 日，2026「鸿蒙星光盛典」 正式播出，本届为第二届星光盛典，主题由首届的「在一起，就可以」升级为「在一起，向未来」 ，这个变化意味着鸿蒙生态阶段的切换？还是透露出更多未来前景的信号？想听听各位不同视角的解读？">📝 12 月 5 日，2026「鸿蒙星光盛典」 正式播出，本届为第二届星光盛典，主题由首届的「在一起，就可以」升级为「...</span>
                             </div>
-                            <div class="news-title"><a href="https://www.douyin.com/hot/2537551" target="_blank" class="news-link">梅西世界波</a>
+                            <div class="news-title"><a href="https://www.zhihu.com/question/2112284865341277236" target="_blank" class="news-link">如何理解 2026《鸿蒙星光盛典》的新主题「在一起，向未来」 ？</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">45</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num ">15-17</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">20</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: zhihu">💡 知乎</span><span class="meta-tag resource-tag" title="资源类型: 问题 | ID: 2112285011994994355">问题#2112285011994994355</span><span class="meta-tag heat-tag">🔥 105 万热度</span><span class="meta-tag hover-tag" title="2026 年 11 月，鸿蒙终端设备数量突破 1 亿台 ，站在这个关键里程碑节点，这次的鸿蒙星光盛典有着怎样的特殊意义？释放出哪些信号？">📝 2026 年 11 月，鸿蒙终端设备数量突破 1 亿台 ，站在这个关键里程碑节点，这次的鸿蒙星光盛典有着怎样的特殊...</span>
                             </div>
-                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_33396659" target="_blank" class="news-link">中国正加紧筹建世界人工智能合作组织</a>
+                            <div class="news-title"><a href="https://www.zhihu.com/question/2112285011994994355" target="_blank" class="news-link">鸿蒙破亿节点下，本届鸿蒙星光盛典有何特殊意义？</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">46</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">15-22</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">22</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7715747227905393190">热榜条目#7715747227905393190</span>
                             </div>
-                            <div class="news-title"><a href="https://www.toutiao.com/trending/7651436325023760426/" target="_blank" class="news-link">媒体：日本出现“举国备战势头”</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7715747227905393190/" target="_blank" class="news-link">“中国退役军人志愿服务”标识发布</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">47</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">17-22</span><span class="trend-up">📈</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">23</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: bilibili-hot-search">📺 B站</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: 黄仁勋否认特朗普通过交易助其复职">搜索:黄仁勋否认特朗普通过交易助其复职</span>
                             </div>
-                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=%E6%A2%85%E8%A5%BF%E4%B8%96%E7%95%8C%E6%B3%A2%E7%A0%B4%E9%97%A8" target="_blank" class="news-link">梅西世界波破门</a>
+                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=%E9%BB%84%E4%BB%81%E5%8B%8B%E5%90%A6%E8%AE%A4%E7%89%B9%E6%9C%97%E6%99%AE%E9%80%9A%E8%BF%87%E4%BA%A4%E6%98%93%E5%8A%A9%E5%85%B6%E5%A4%8D%E8%81%8C" target="_blank" class="news-link">黄仁勋否认特朗普通过交易助其复职</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">48</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num ">17-19</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num ">24</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: baidu">🔍 百度</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: 国乒将与日本争冠">搜索:国乒将与日本争冠</span><span class="meta-tag hover-tag" title="北京时间12月5日，2026成都国际乒联混合团体世界杯半决赛中，中国队8-1战胜德国队成功晋级。林诗栋/蒯曼、王楚钦、孙颖莎出战并取胜。6日，中国队将在决赛中对阵日本队争夺冠军。">📝 北京时间12月5日，2026成都国际乒联混合团体世界杯半决赛中，中国队8-1战胜德国队成功晋级。林诗栋/蒯曼、王楚...</span>
                             </div>
-                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_33397624" target="_blank" class="news-link">宣布六项政策，央行行长潘功胜详解中国金融结构变迁和金融市场现代化</a>
+                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E5%9B%BD%E4%B9%92%E5%B0%86%E4%B8%8E%E6%97%A5%E6%9C%AC%E4%BA%89%E5%86%A0" target="_blank" class="news-link">国乒将与日本争冠</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">49</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">贴吧</span><span class="rank-num ">17-18</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num ">25</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: baidu">🔍 百度</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: 国乒8-1击败德国队">搜索:国乒8-1击败德国队</span>
                             </div>
-                            <div class="news-title"><a href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E7%BE%8E%E5%9B%BD%E6%88%96%E8%B5%94%E5%81%BF%E4%BC%8A%E6%9C%973%E5%8D%83%E4%BA%BF&amp;topic_id=28355216" target="_blank" class="news-link">美国或赔偿伊朗3千亿</a>
+                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E5%9B%BD%E4%B9%928-1%E5%87%BB%E8%B4%A5%E5%BE%B7%E5%9B%BD%E9%98%9F" target="_blank" class="news-link">国乒8-1击败德国队</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">50</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num ">17-19</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">25</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: bilibili-hot-search">📺 B站</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: 探秘藏在纽约的中国县城">搜索:探秘藏在纽约的中国县城</span>
                             </div>
-                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%23%E7%89%B9%E6%9C%97%E6%99%AE%E8%AF%B4%E6%9C%89%E9%92%B1%E9%83%BD%E4%B8%8D%E7%94%A8%E5%A4%A7%E5%A3%B0%E8%AF%B4%E8%AF%9D%23&amp;t=31&amp;band_rank=19&amp;Refer=top" target="_blank" class="news-link">特朗普说有钱都不用大声说话</a>
+                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=%E6%8E%A2%E7%A7%98%E8%97%8F%E5%9C%A8%E7%BA%BD%E7%BA%A6%E7%9A%84%E4%B8%AD%E5%9B%BD%E5%8E%BF%E5%9F%8E" target="_blank" class="news-link">探秘藏在纽约的中国县城</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">51</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">知乎</span><span class="rank-num ">17-19</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">25</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: toutiao">📰 头条</span><span class="meta-tag resource-tag" title="资源类型: 热榜条目 | ID: 7715770035456708150">热榜条目#7715770035456708150</span>
                             </div>
-                            <div class="news-title"><a href="https://www.zhihu.com/question/2050618204980863708" target="_blank" class="news-link">HR 吐槽面试遇到豆包味很浓的应届生，全程依赖豆包 AI 作答，如何看待这一现象？暴露出哪些问题？</a>
+                            <div class="news-title"><a href="https://www.toutiao.com/trending/7715770035456708150/" target="_blank" class="news-link">李大霄分析美股暴跌原因</a>
                             </div>
                         </div>
                     </div>
-                    <div class="news-item ">
+                    <div class="news-item new">
                         <div class="news-number">52</div>
                         <div class="news-content">
-                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">18-21</span><span class="trend-up">📈</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
+                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num ">28</span><span class="time-info">16:38</span><span class="meta-tag platform-icon" title="平台ID: weibo">📱 微博</span><span class="meta-tag resource-tag" title="资源类型: 关键词搜索 | 关键词: #李小龙晒央视鸿蒙星光盛典直播设备#">搜索:#李小龙晒央视鸿蒙星光盛典直播…</span>
                             </div>
-                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=%E5%BE%90%E9%9D%99%E9%9B%A8%E8%B0%88%E6%A2%85%E8%A5%BF%E4%B8%96%E7%95%8C%E6%9D%AF%E5%B0%84%E6%89%8B%E7%8E%8B" target="_blank" class="news-link">徐静雨谈梅西世界杯射手王</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">53</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">澎湃新闻</span><span class="rank-num ">18-20</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
-                            </div>
-                            <div class="news-title"><a href="https://m.thepaper.cn/newsDetail_forward_33396495" target="_blank" class="news-link">中国政府发布关于全球治理的白皮书</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">54</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">19-28</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
-                            </div>
-                            <div class="news-title"><a href="https://www.douyin.com/hot/2537895" target="_blank" class="news-link">全网起立致敬球王梅西</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">55</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">20-21</span><span class="trend-down">📉</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
-                            </div>
-                            <div class="news-title"><a href="https://www.douyin.com/hot/2537692" target="_blank" class="news-link">梅西戴帽加冕世界杯射手王</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">56</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">贴吧</span><span class="rank-num ">20-21</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
-                            </div>
-                            <div class="news-title"><a href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E7%BF%BB%E8%84%B8%E4%B8%8D%E8%AE%A4%E7%90%83%2C%E7%BE%8E%E5%9B%BD%E9%A9%B1%E8%B5%B6%E4%BC%8A%E6%9C%97%E9%98%9F&amp;topic_id=28355210" target="_blank" class="news-link">翻脸不认球,美国驱赶伊朗队</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">57</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">贴吧</span><span class="rank-num ">21-22</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
-                            </div>
-                            <div class="news-title"><a href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E6%97%A5%E6%9C%AC%E7%90%83%E8%BF%B7%E6%8D%A1%E5%9E%83%E5%9C%BE%E8%A2%AB%E6%89%B9%E4%BD%9C%E7%A7%80&amp;topic_id=28355202" target="_blank" class="news-link">日本球迷捡垃圾被批作秀</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">58</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">贴吧</span><span class="rank-num ">24-25</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
-                            </div>
-                            <div class="news-title"><a href="https://tieba.baidu.com/hottopic/browse/hottopic?amp%3Btopic_name=%E8%B1%AA%E9%97%A8%E9%99%A8%E8%90%BD%3F%E5%B0%8F%E5%9B%BD%E7%BB%9F%E6%B2%BB%E4%B8%96%E7%95%8C%E6%9D%AF&amp;topic_id=28355207" target="_blank" class="news-link">豪门陨落?小国统治世界杯</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">59</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num ">26-30</span><span class="trend-up">📈</span><span class="time-info">20:59~22:02</span><span class="count-info">3次</span>
-                            </div>
-                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=A%E8%82%A1&amp;t=31&amp;band_rank=26&amp;Refer=top" target="_blank" class="news-link">A股</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">60</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">财联社热门</span><span class="rank-num ">11-13</span><span class="trend-up">📈</span><span class="time-info">21:29~22:02</span><span class="count-info">2次</span>
-                            </div>
-                            <div class="news-title"><a href="https://www.cls.cn/detail/2402755" target="_blank" class="news-link">金字火腿异动 公告回应光芯片概念：持股中晟微仅9.09% 标的尚未盈利|速读公告</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">61</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num ">20-25</span><span class="trend-up">📈</span><span class="time-info">21:29~22:02</span><span class="count-info">2次</span>
-                            </div>
-                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%23%E8%A1%A5%E6%B0%B4%E8%93%84%E5%8A%9B%E6%A2%85%E8%A5%BF%E4%B8%8A%E6%BC%94%E5%B8%BD%E5%AD%90%E6%88%8F%E6%B3%95%23&amp;t=31&amp;band_rank=20&amp;Refer=top" target="_blank" class="news-link">补水蓄力梅西上演帽子戏法</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">62</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">23-26</span><span class="trend-up">📈</span><span class="time-info">21:29~22:02</span><span class="count-info">2次</span>
-                            </div>
-                            <div class="news-title"><a href="https://www.toutiao.com/trending/7652322376771702314/" target="_blank" class="news-link">梅西的传奇还能延续多久</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item ">
-                        <div class="news-number">63</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">微博</span><span class="rank-num ">28-29</span><span class="trend-down">📉</span><span class="time-info">21:29~22:02</span><span class="count-info">2次</span>
-                            </div>
-                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E5%A5%B3%E6%8E%923%E6%AF%942%E5%BE%B7%E5%9B%BD%E5%A5%B3%E6%8E%92&amp;t=31&amp;band_rank=29&amp;Refer=top" target="_blank" class="news-link">中国女排3比2德国女排</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item new">
-                        <div class="news-number">64</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">凤凰网</span><span class="rank-num ">11</span><span class="time-info">22:02</span>
-                            </div>
-                            <div class="news-title"><a href="https://news.ifeng.com/c/8u2Dv7mxUaG" target="_blank" class="news-link">“特朗普这么干，又给中国打广告”</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item new">
-                        <div class="news-number">65</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">今日头条</span><span class="rank-num ">14</span><span class="time-info">22:02</span>
-                            </div>
-                            <div class="news-title"><a href="https://www.toutiao.com/trending/7652205334456025130/" target="_blank" class="news-link">多家A股公司提示风险</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item new">
-                        <div class="news-number">66</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">22</span><span class="time-info">22:02</span>
-                            </div>
-                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=%E9%A9%AC%E5%AE%81%E4%B8%96%E7%95%8C%E6%9D%AF%E9%A6%96%E5%9C%BA%E6%AF%94%E8%B5%9B%E7%A1%AE%E5%AE%9A" target="_blank" class="news-link">马宁世界杯首场比赛确定</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item new">
-                        <div class="news-number">67</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">百度热搜</span><span class="rank-num ">23</span><span class="time-info">22:02</span>
-                            </div>
-                            <div class="news-title"><a href="https://www.baidu.com/s?wd=%E9%A9%AC%E5%AE%81%E9%A6%96%E6%AC%A1%E4%B8%BB%E5%93%A8%E4%B8%96%E7%95%8C%E6%9D%AF" target="_blank" class="news-link">马宁首次主哨世界杯</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item new">
-                        <div class="news-number">68</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">bilibili 热搜</span><span class="rank-num ">30</span><span class="time-info">22:02</span>
-                            </div>
-                            <div class="news-title"><a href="https://search.bilibili.com/all?keyword=%E8%A7%A3%E8%AF%BB%E7%A8%B3%E5%AE%9A%E6%B8%AF%E8%82%A1%E7%9A%84%E9%87%8D%E8%A6%81%E6%80%A7" target="_blank" class="news-link">解读稳定港股的重要性</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="news-item new">
-                        <div class="news-number">69</div>
-                        <div class="news-content">
-                            <div class="news-header"><span class="source-name">抖音</span><span class="rank-num ">30</span><span class="time-info">22:02</span>
-                            </div>
-                            <div class="news-title"><a href="https://www.douyin.com/hot/2536017" target="_blank" class="news-link">世界杯开赛以来最大冷门</a>
+                            <div class="news-title"><a href="https://s.weibo.com/weibo?q=%23%E6%9D%8E%E5%B0%8F%E9%BE%99%E6%99%92%E5%A4%AE%E8%A7%86%E9%B8%BF%E8%92%99%E6%98%9F%E5%85%89%E7%9B%9B%E5%85%B8%E7%9B%B4%E6%92%AD%E8%AE%BE%E5%A4%87%23&amp;t=31&amp;band_rank=28&amp;Refer=top" target="_blank" class="news-link">李小龙晒央视鸿蒙星光盛典直播设备</a>
                             </div>
                         </div>
                     </div>
@@ -2169,40 +1965,31 @@
                 <div class="section-divider rss-section">
                     <div class="rss-section-header">
                         <div class="rss-section-title">RSS 订阅更新</div>
-                        <div class="rss-section-count">4 条</div>
+                        <div class="rss-section-count">2 条</div>
                     </div>
                     <div class="rss-feeds-grid">
                     <div class="feed-group">
                         <div class="feed-header">
                             <div class="feed-name">国产AI</div>
-                            <div class="feed-count">4 条</div>
+                            <div class="feed-count">2 条</div>
                         </div>
                         <div class="rss-item">
-                            <div class="rss-meta"><span class="rss-time">06-17 21:47</span><span class="rss-author">雅虎财经</span><span class="rss-author" style="color: #dc2626;">NEW</span>
+                            <div class="rss-meta"><span class="rss-time">12-05 16:04</span><span class="rss-author">Hacker News</span><span class="rss-author" style="color: #dc2626;">NEW</span>
                             </div>
-                            <div class="rss-title"><a href="https://finance.yahoo.com/technology/ai/articles/fortinet-ftnt-partners-nvidia-nvda-134708335.html" target="_blank" class="rss-link">Fortinet (FTNT) Partners with NVIDIA (NVDA) to Accelerate GPU-Powered AI Security</a>
-                            </div>
-                        </div>
-                        <div class="rss-item">
-                            <div class="rss-meta"><span class="rss-time">06-17 20:58</span><span class="rss-author">雅虎财经</span>
-                            </div>
-                            <div class="rss-title"><a href="https://www.investors.com/news/tesla-sales-goldman-sachs-evs-electric-vehicles-autos-cars/?src=A00220&amp;yptr=yahoo" target="_blank" class="rss-link">Tesla Defies Auto Industry Sales Slump, Goldman Raises Q2 Delivery Forecast</a>
+                            <div class="rss-title"><a href="https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/" target="_blank" class="rss-link">Claude refuse to share any info on Dario Amodei&#x27;s wife</a>
                             </div>
                         </div>
                         <div class="rss-item">
-                            <div class="rss-meta"><span class="rss-time">06-17 17:12</span><span class="rss-author">Hacker News</span>
+                            <div class="rss-meta"><span class="rss-time">12-05 03:56</span><span class="rss-author">Hacker News</span><span class="rss-author" style="color: #dc2626;">NEW</span>
                             </div>
-                            <div class="rss-title"><a href="https://artificialanalysis.ai/articles/glm-5-2-is-the-new-leading-open-weights-model-on-the-artificial-analysis-intelligence-index" target="_blank" class="rss-link">GLM-5.2 is the new leading open weights model on Artificial Analysis</a>
-                            </div>
-                        </div>
-                        <div class="rss-item">
-                            <div class="rss-meta"><span class="rss-time">06-17 15:30</span><span class="rss-author">Hacker News</span>
-                            </div>
-                            <div class="rss-title"><a href="https://artificialanalysis.ai/models/glm-5-2" target="_blank" class="rss-link">GLM 5.2 Performance Benchmarks</a>
+                            <div class="rss-title"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" class="rss-link">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</a>
                             </div>
                         </div>
                     </div>
                     </div>
+                </div>
+                <div class="section-divider ai-section">
+                    <div class="ai-warning">AI 分析失败: AI 分析失败 (APIError): litellm.APIError: APIError: DeepseekException - {&quot;error&quot;:{&quot;message&quot;:&quot;Insufficient Balance (request_id: 92d16717-5d78-4b3e-a77e-3eec6e07968c)&quot;,&quot;type&quot;:&quot;insufficient_balance_error&quot;,&quot;param&quot;:null,&quot;code&quot;:&quot;i...</div>
                 </div>
             </div>
 
@@ -2212,6 +1999,10 @@
                     <a href="https://github.com/sansan0/TrendRadar" target="_blank" class="footer-link">
                         GitHub 开源项目
                     </a>
+                    <br>
+                    <span style="color: #ea580c; font-weight: 500;">
+                        发现新版本 6.12.0，当前版本 6.9.1
+                    </span>
                 </div>
             </div>
         </div>
